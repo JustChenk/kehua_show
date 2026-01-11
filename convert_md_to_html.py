@@ -11,6 +11,14 @@ from datetime import datetime
 from pathlib import Path
 import markdown
 
+# 导入自定义图片网格扩展
+try:
+    from image_grid_extension import ImageGridExtension
+except ImportError:
+    # 如果无法导入自定义扩展，定义一个简单的替代类
+    class ImageGridExtension:
+        pass
+
 
 def parse_markdown_entries(markdown_content):
     """
@@ -317,6 +325,69 @@ def generate_month_page(month, entries):
             height: auto;
             border-radius: 4px;
         }}
+                
+        /* 图片网格布局 */
+        .image-grid {{
+            display: grid;
+            gap: 4px;
+            margin: 10px 0;
+        }}
+                
+        .image-grid-2 {{
+            grid-template-columns: 1fr 1fr;
+        }}
+                
+        .image-grid-3 {{
+            display: flex;
+            flex-direction: column;
+        }}
+                
+        .image-grid-4 {{
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }}
+                
+        .image-grid-5,
+        .image-grid-6 {{
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+        }}
+                
+        .image-grid-7,
+        .image-grid-8,
+        .image-grid-9 {{
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+        }}
+                
+        .image-grid-n {{
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+        }}
+                
+        .image-item {{
+            overflow: hidden;
+            border-radius: 4px;
+            aspect-ratio: 1 / 1;
+            position: relative;
+        }}
+                
+        .image-item img {{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }}
+                
+        .image-single {{
+            margin: 10px 0;
+        }}
+                
+        .image-single img {{
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }}
         .entry-content video {{
             max-width: 100%;
             border-radius: 4px;
@@ -357,7 +428,12 @@ def generate_month_page(month, entries):
 </html>'''
     
     entries_html = ""
-    md = markdown.Markdown(extensions=['extra', 'codehilite'])
+    # 使用自定义图片网格扩展
+    try:
+        md = markdown.Markdown(extensions=['extra', 'codehilite', ImageGridExtension()])
+    except:
+        # 如果自定义扩展不可用，回退到默认扩展
+        md = markdown.Markdown(extensions=['extra', 'codehilite'])
     
     for entry in entries:
         # 转换Markdown为HTML
@@ -451,6 +527,69 @@ def generate_entry_page(entry, month, index, total):
             border-radius: 4px;
             margin: 10px 0;
         }}
+                
+        /* 图片网格布局 */
+        .image-grid {{
+            display: grid;
+            gap: 4px;
+            margin: 10px 0;
+        }}
+                
+        .image-grid-2 {{
+            grid-template-columns: 1fr 1fr;
+        }}
+                
+        .image-grid-3 {{
+            display: flex;
+            flex-direction: column;
+        }}
+                
+        .image-grid-4 {{
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+        }}
+                
+        .image-grid-5,
+        .image-grid-6 {{
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+        }}
+                
+        .image-grid-7,
+        .image-grid-8,
+        .image-grid-9 {{
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+        }}
+                
+        .image-grid-n {{
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+        }}
+                
+        .image-item {{
+            overflow: hidden;
+            border-radius: 4px;
+            aspect-ratio: 1 / 1;
+            position: relative;
+        }}
+                
+        .image-item img {{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }}
+                
+        .image-single {{
+            margin: 10px 0;
+        }}
+                
+        .image-single img {{
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }}
         .entry-content video {{
             max-width: 100%;
             border-radius: 4px;
@@ -512,7 +651,11 @@ def generate_entry_page(entry, month, index, total):
 </html>'''
     
     # 转换Markdown为HTML
-    md = markdown.Markdown(extensions=['extra', 'codehilite'])
+    try:
+        md = markdown.Markdown(extensions=['extra', 'codehilite', ImageGridExtension()])
+    except:
+        # 如果自定义扩展不可用，回退到默认扩展
+        md = markdown.Markdown(extensions=['extra', 'codehilite'])
     html_content = md.convert(entry['content'])
     
     # 获取全局的按月分组条目数据
